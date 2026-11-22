@@ -1,4 +1,14 @@
-# Data Analytics | Engenharia de Dados, Big Data e Machine Learning
+<p align="center">
+  <b>🌐 Choose your language · Escolha o idioma</b><br/><br/>
+  <img src="https://img.shields.io/badge/✓_English-current-1F6FEB?style=for-the-badge" alt="English (current)"/>
+  <a href="README.pt-BR.md">
+    <img src="https://img.shields.io/badge/Português-clique_para_ler_→-2EA043?style=for-the-badge" alt="Ler em português"/>
+  </a>
+</p>
+
+---
+
+# Data Analytics | Data Engineering, Big Data and Machine Learning
 
 <p align="center">
   <img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python"/>
@@ -18,168 +28,170 @@
   <img src="https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub"/>
 </p>
 <p align="center">
-  <img src="https://img.shields.io/badge/status-vers%C3%A3o_inicial_conclu%C3%ADda-brightgreen?style=flat-square" alt="Status"/>
+  <img src="https://img.shields.io/badge/status-initial_version_completed-brightgreen?style=flat-square" alt="Status"/>
   <img src="https://img.shields.io/badge/Airflow-3.3.1-017CEE?style=flat-square" alt="Airflow 3.3.1"/>
   <img src="https://img.shields.io/badge/Kafka-4.3.1_KRaft-231F20?style=flat-square" alt="Kafka 4.3.1 KRaft"/>
-  <img src="https://img.shields.io/badge/execu%C3%A7%C3%A3o-local-informational?style=flat-square" alt="Execução local"/>
-  <img src="https://img.shields.io/badge/idioma-pt--BR-green?style=flat-square" alt="Idioma"/>
+  <img src="https://img.shields.io/badge/execution-local-informational?style=flat-square" alt="Local execution"/>
 </p>
 
 <p align="center">
-  Pipeline de dados para processamento de avaliações de produtos, classificação de sentimentos,
-  armazenamento de informações e construção de indicadores analíticos.
+  Data pipeline for processing product reviews, classifying sentiment, storing information and building
+  analytical indicators.
 </p>
 
 <p align="center">
-  <a href="#-visão-geral">Visão Geral</a> •
-  <a href="#-mapa-do-projeto">Mapa</a> •
-  <a href="#-arquitetura-do-pipeline">Arquitetura</a> •
-  <a href="#-etapas-de-processamento">Etapas</a> •
-  <a href="#-dashboard-analítico">Dashboard</a> •
-  <a href="#-tecnologias-e-ferramentas">Tecnologias</a> •
-  <a href="#-roteiro">Roteiro</a>
+  <a href="#-overview">Overview</a> •
+  <a href="#-project-map">Map</a> •
+  <a href="#-pipeline-architecture">Architecture</a> •
+  <a href="#-processing-stages">Stages</a> •
+  <a href="#-analytics-dashboard">Dashboard</a> •
+  <a href="#-technologies-and-tools">Technologies</a> •
+  <a href="#-roadmap">Roadmap</a>
 </p>
 
 ---
 
-## 📌 Visão Geral
+## 📌 Overview
 
-O **Data Analytics** é um projeto de Engenharia de Dados e Ciência de Dados que integra diferentes etapas
-de um fluxo analítico, desde a geração e o processamento de informações até a disponibilização de
-indicadores em um dashboard.
+**Data Analytics** is a Data Engineering and Data Science project that integrates the different stages of an
+analytical flow, from generating and processing information to delivering indicators in a dashboard.
 
-O projeto utiliza **avaliações de produtos** como fonte de dados para demonstrar a integração entre
-mensageria, processamento em Python, armazenamento NoSQL, orquestração de tarefas e Business Intelligence.
+The project uses **product reviews** as its data source to demonstrate the integration of messaging, Python
+processing, NoSQL storage, task orchestration and Business Intelligence.
 
-A solução combina processamento de dados e Machine Learning para transformar avaliações textuais em
-informações estruturadas que podem ser exploradas por meio de indicadores e filtros.
+The solution combines data processing and Machine Learning to turn text reviews into structured information
+that can be explored through indicators and filters.
+
+> [!NOTE]
+> The review data and the comments are in Portuguese, so the NLP steps (tokenization and TF-IDF) work on
+> Portuguese text.
 
 <details>
-<summary><b>🧩 Problema abordado</b> (clique para expandir)</summary>
+<summary><b>🧩 Problem addressed</b> (click to expand)</summary>
 
-Avaliações de clientes contêm informações **estruturadas**, como notas e categorias, e informações
-**textuais**, como comentários. O projeto reúne essas informações em um fluxo de processamento para
-facilitar a análise de sentimentos e o acompanhamento de indicadores.
+Customer reviews contain **structured** information, such as ratings and categories, and **text** information,
+such as comments. The project brings this information together in a processing flow to make sentiment analysis
+and indicator tracking easier.
 
-Cada avaliação tem o formato:
+Each review has the format:
 
-| Campo | Exemplo |
+| Field | Example |
 |---|---|
 | `id` | `1` |
-| `cliente` | `Cliente_001` |
-| `data` | `2026-09-01` |
-| `avaliacao` | `5` (nota de 1 a 5) |
-| `comentario` | `Atendimento excelente e produto chegou antes do prazo` |
-| `categoria` | `produto`, `entrega` ou `atendimento` |
+| `cliente` (customer) | `Cliente_001` |
+| `data` (date) | `2026-09-01` |
+| `avaliacao` (rating) | `5` (rating from 1 to 5) |
+| `comentario` (comment) | `Atendimento excelente e produto chegou antes do prazo` ("Excellent service and the product arrived early") |
+| `categoria` (category) | `produto` (product), `entrega` (delivery) or `atendimento` (service) |
 
 </details>
 
-### 🎯 Objetivos
+### 🎯 Goals
 
-- Estruturar um pipeline de processamento de dados.
-- Demonstrar a transmissão de mensagens com **Apache Kafka**.
-- Aplicar técnicas de **Processamento de Linguagem Natural** à análise de sentimentos.
-- Armazenar os dados processados no **MongoDB**.
-- Automatizar a execução do fluxo ETL com **Apache Airflow**.
-- Preparar conjuntos de dados para análise e visualização.
-- Desenvolver um dashboard analítico no **Power BI**.
+- Build a data processing pipeline.
+- Demonstrate message streaming with **Apache Kafka**.
+- Apply **Natural Language Processing** techniques to sentiment analysis.
+- Store the processed data in **MongoDB**.
+- Automate the ETL flow with **Apache Airflow**.
+- Prepare datasets for analysis and visualization.
+- Build an analytics dashboard in **Power BI**.
 
-## 🧠 Mapa do projeto
+## 🧠 Project map
 
 ```mermaid
 mindmap
   root((Data Analytics))
-    Ingestão
-      Produtor Kafka
-      Tópico reviews
-      Consumidor Kafka
+    Ingestion
+      Kafka producer
+      reviews topic
+      Kafka consumer
     Machine Learning
-      Limpeza dos dados
-      Tokenização NLTK
+      Data cleaning
+      NLTK tokenization
       TF-IDF
-      Regressão Logística
-    Armazenamento
+      Logistic Regression
+    Storage
       MongoDB
-      Base data_analytics
-      Coleção reviews_processed
+      data_analytics database
+      reviews_processed collection
     ETL
-      Python e Pandas
-      Exportação CSV
-      Airflow em Docker
-      Execução diária
-    Análises
-      Spark local
-      Termos TF-IDF
-      Sentimento por nota
-    Visualização
+      Python and Pandas
+      CSV export
+      Airflow on Docker
+      Daily run
+    Analyses
+      Local Spark
+      TF-IDF terms
+      Sentiment by rating
+    Visualization
       Power BI
-      Indicadores
-      Filtros interativos
+      Indicators
+      Interactive filters
 ```
 
-## 🧱 Arquitetura do Pipeline
+## 🧱 Pipeline Architecture
 
-O fluxo integra componentes de mensageria, processamento, armazenamento, transformação e visualização.
+The flow integrates messaging, processing, storage, transformation and visualization components.
 
 ```mermaid
 flowchart LR
-    subgraph FONTE["Fonte"]
-        P["Produtor<br/>kafka_producer.py"]
+    subgraph FONTE["Source"]
+        P["Producer<br/>kafka_producer.py"]
     end
-    subgraph INGESTAO["Ingestão"]
-        K["Apache Kafka<br/>tópico reviews"]
-        C["Consumidor<br/>kafka_consumer.py"]
+    subgraph INGESTAO["Ingestion"]
+        K["Apache Kafka<br/>reviews topic"]
+        C["Consumer<br/>kafka_consumer.py"]
     end
-    subgraph PROC["Processamento"]
-        M["Modelo de sentimento<br/>TF-IDF + Regressão Logística"]
+    subgraph PROC["Processing"]
+        M["Sentiment model<br/>TF-IDF + Logistic Regression"]
     end
-    subgraph ARMAZEM["Armazenamento"]
+    subgraph ARMAZEM["Storage"]
         DB[("MongoDB<br/>data_analytics.reviews_processed")]
     end
-    subgraph ETL["ETL orquestrado"]
-        AF["Apache Airflow<br/>em Docker"]
+    subgraph ETL["Orchestrated ETL"]
+        AF["Apache Airflow<br/>on Docker"]
         E["mongo_to_csv.py"]
         CSV[("reviews_analytics.csv")]
     end
-    subgraph CONSUMO["Consumo"]
+    subgraph CONSUMO["Consumption"]
         BI["Power BI<br/>DataAnalytics_Dashboard.pbix"]
     end
 
-    P -->|"eventos JSON"| K --> C
-    C -->|"comentário"| M -->|"sentimento"| C
+    P -->|"JSON events"| K --> C
+    C -->|"comment"| M -->|"sentiment"| C
     C -->|"insert_one"| DB
-    AF -->|"DAG diária"| E
+    AF -->|"daily DAG"| E
     DB --> E --> CSV --> BI
 ```
 
 > [!NOTE]
-> **Apache Airflow** orquestra o processo ETL e o **Docker** executa o ambiente de orquestração.
+> **Apache Airflow** orchestrates the ETL process and **Docker** runs the orchestration environment.
 
 <details>
-<summary><b>🔁 Sequência: produtor → Kafka → consumidor → MongoDB</b></summary>
+<summary><b>🔁 Sequence: producer → Kafka → consumer → MongoDB</b></summary>
 
 ```mermaid
 sequenceDiagram
     autonumber
-    participant P as Produtor
+    participant P as Producer
     participant K as Kafka
-    participant C as Consumidor
-    participant M as Modelo de sentimento
+    participant C as Consumer
+    participant M as Sentiment model
     participant DB as MongoDB
 
-    Note over C,M: Ao iniciar, carrega o modelo e o vetorizador salvos em data/models
-    P->>K: envia avaliações para o tópico reviews
-    K->>C: entrega cada evento
-    C->>M: transforma o comentário em TF-IDF
-    M-->>C: sentimento previsto
-    C->>DB: grava id, categoria, avaliação, comentário e sentimento
-    C->>C: exibe o resultado no terminal
+    Note over C,M: On startup, loads the model and vectorizer saved in data/models
+    P->>K: sends reviews to the reviews topic
+    K->>C: delivers each event
+    C->>M: turns the comment into TF-IDF
+    M-->>C: predicted sentiment
+    C->>DB: saves id, category, rating, comment and sentiment
+    C->>C: shows the result in the terminal
 ```
 
 </details>
 
 <details>
-<summary><b>🔁 Sequência: execução agendada do ETL</b></summary>
+<summary><b>🔁 Sequence: scheduled ETL run</b></summary>
 
 ```mermaid
 sequenceDiagram
@@ -187,212 +199,216 @@ sequenceDiagram
     participant AF as Airflow
     participant E as mongo_to_csv.py
     participant DB as MongoDB
-    participant F as Arquivo CSV
+    participant F as CSV file
     participant BI as Power BI
 
-    AF->>E: DAG etl_reviews_mongodb_csv, todos os dias às 08h de Brasília
-    E->>DB: ping e leitura da coleção reviews_processed
-    DB-->>E: documentos
-    E->>E: converte id e avaliação para número
-    E->>F: grava data/processed/reviews_analytics.csv
-    BI->>F: lê os dados preparados
+    AF->>E: DAG etl_reviews_mongodb_csv, every day at 8 a.m. Brasília time
+    E->>DB: ping and read the reviews_processed collection
+    DB-->>E: documents
+    E->>E: converts id and rating to numbers
+    E->>F: writes data/processed/reviews_analytics.csv
+    BI->>F: reads the prepared data
 ```
 
 </details>
 
-## 🔧 Etapas de Processamento
+## 🔧 Processing Stages
 
-| # | Etapa | Descrição |
+| # | Stage | Description |
 |---|---|---|
-| 1 | **Geração e transmissão** | O produtor gera mensagens de avaliações e usa o Apache Kafka para transmiti-las ao consumidor. |
-| 2 | **Processamento e sentimentos** | Os textos são processados para identificar o sentimento associado a cada avaliação. |
-| 3 | **Armazenamento NoSQL** | O MongoDB armazena os documentos processados e os disponibiliza para extração posterior. |
-| 4 | **Extração, transformação e carga** | Um ETL em Python extrai os documentos, organiza os campos relevantes e exporta um CSV; o Airflow orquestra a execução e o Docker configura o ambiente. |
-| 5 | **Visualização e análise** | O Power BI usa os dados preparados para construir indicadores e filtros analíticos. |
+| 1 | **Generation and streaming** | The producer generates review messages and uses Apache Kafka to stream them to the consumer. |
+| 2 | **Processing and sentiment** | The texts are processed to identify the sentiment associated with each review. |
+| 3 | **NoSQL storage** | MongoDB stores the processed documents and makes them available for later extraction. |
+| 4 | **Extract, transform and load** | A Python ETL extracts the documents, organizes the relevant fields and exports a CSV; Airflow orchestrates the run and Docker sets up the environment. |
+| 5 | **Visualization and analysis** | Power BI uses the prepared data to build indicators and analytical filters. |
 
 <details>
-<summary><b>🤖 Abordagem de Machine Learning</b></summary>
+<summary><b>🤖 Machine Learning approach</b></summary>
 
-- **Pré-processamento** das avaliações (remoção de duplicatas, comentários vazios, notas inválidas).
-- **TF-IDF** para representação numérica do texto.
-- **Regressão Logística** para classificação.
-- Geração de **resultados estruturados** para as etapas seguintes.
+- **Pre-processing** of the reviews (removal of duplicates, empty comments and invalid ratings).
+- **TF-IDF** for the numerical representation of the text.
+- **Logistic Regression** for classification.
+- Generation of **structured results** for the following stages.
 
-O rótulo usado no treinamento vem da nota da avaliação:
+The label used in training comes from the review rating:
 
-| Nota | Sentimento |
+| Rating | Sentiment |
 |---|---|
-| 4 ou 5 | positivo |
-| 3 | neutro |
-| 1 ou 2 | negativo |
+| 4 or 5 | positive |
+| 3 | neutral |
+| 1 or 2 | negative |
 
-O treinamento (`sentiment_model.py`) separa 30 % dos dados para teste, exibe a acurácia e o relatório de
-classificação e salva o modelo e o vetorizador em `data/models/`.
+Training (`sentiment_model.py`) holds out 30% of the data for testing, shows the accuracy and the classification
+report, and saves the model and the vectorizer in `data/models/`.
 
 </details>
 
 <details>
-<summary><b>🔬 Análises complementares</b></summary>
+<summary><b>🔬 Complementary analyses</b></summary>
 
-Scripts que exploram os dados em lote, a partir de `data/raw/reviews.csv`:
+Scripts that explore the data in batch, starting from `data/raw/reviews.csv`:
 
 ```mermaid
 flowchart TD
-    R[("data/raw/reviews.csv")] --> PR["process_reviews.py<br/>limpeza e sentimento inicial"]
+    R[("data/raw/reviews.csv")] --> PR["process_reviews.py<br/>cleaning and initial sentiment"]
     PR --> RP[("reviews_processed.csv")]
-    RP --> NLP["nlp_reviews.py<br/>tokenização NLTK"]
-    NLP --> TF["tfidf_reviews.py<br/>matriz TF-IDF"]
-    TF --> AN["analyze_tfidf.py<br/>10 termos mais relevantes"]
-    TF --> PL["plot_tfidf.py<br/>gráfico PNG"]
-    RP --> SA["sentiment_analysis.py<br/>contagem por sentimento"]
-    RP --> SM["sentiment_model.py<br/>treina o modelo"]
-    RP --> SP["spark_analysis.py<br/>agregações com Spark"]
-    RP --> MI["mongodb_insert.py<br/>carga na coleção reviews"]
+    RP --> NLP["nlp_reviews.py<br/>NLTK tokenization"]
+    NLP --> TF["tfidf_reviews.py<br/>TF-IDF matrix"]
+    TF --> AN["analyze_tfidf.py<br/>top 10 terms"]
+    TF --> PL["plot_tfidf.py<br/>PNG chart"]
+    RP --> SA["sentiment_analysis.py<br/>count by sentiment"]
+    RP --> SM["sentiment_model.py<br/>trains the model"]
+    RP --> SP["spark_analysis.py<br/>aggregations with Spark"]
+    RP --> MI["mongodb_insert.py<br/>load into the reviews collection"]
     SP --> AC[("data/analytics/*.csv")]
 ```
 
-| Script | Saída |
+| Script | Output |
 |---|---|
 | `process_reviews.py` | `data/processed/reviews_processed.csv` |
 | `nlp_reviews.py` | `data/processed/reviews_nlp.csv` |
 | `tfidf_reviews.py` | `data/processed/reviews_tfidf.csv` |
-| `analyze_tfidf.py` | 10 termos com maior TF-IDF médio (terminal) |
+| `analyze_tfidf.py` | 10 terms with the highest mean TF-IDF (terminal) |
 | `plot_tfidf.py` | `data/processed/tfidf_top_terms.png` |
 | `sentiment_analysis.py` | `data/processed/sentiment_analysis.csv` |
 | `spark_analysis.py` | `data/analytics/sentimento.csv`, `categorias.csv`, `avaliacao_categoria.csv` |
-| `mongodb_insert.py` | Documentos na coleção `reviews` do MongoDB |
+| `mongodb_insert.py` | Documents in MongoDB's `reviews` collection |
 
 <p align="center">
-  <img src="data/processed/tfidf_top_terms.png" alt="10 termos com maior relevância média TF-IDF" width="600"/>
+  <img src="data/processed/tfidf_top_terms.png" alt="Top 10 terms by mean TF-IDF relevance" width="600"/>
 </p>
 
 </details>
 
-## 📊 Dashboard Analítico
+## 📊 Analytics Dashboard
 
-O arquivo [`DataAnalytics_Dashboard.pbix`](DataAnalytics_Dashboard.pbix) contém o dashboard desenvolvido
-para exploração dos resultados. Ele permite explorar a distribuição das avaliações e comparar os resultados
-entre diferentes categorias de produtos.
+The file [`DataAnalytics_Dashboard.pbix`](DataAnalytics_Dashboard.pbix) contains the dashboard built to explore the
+results. It shows the distribution of reviews and compares results across product categories.
 
-| Indicador | Tipo |
+| Indicator | Type |
 |---|---|
-| Total de avaliações | 🔢 Cartão |
-| Nota média | 🔢 Cartão |
-| Percentuais e distribuição dos sentimentos classificados | 📈 Distribuição |
-| Quantidade de avaliações por categoria | 📊 Comparação |
-| Nota média por categoria | 📊 Comparação |
-| Filtros por categoria, nota e sentimento | 🎛️ Interativo |
+| Total reviews | 🔢 Card |
+| Average rating | 🔢 Card |
+| Percentages and distribution of classified sentiments | 📈 Distribution |
+| Number of reviews per category | 📊 Comparison |
+| Average rating per category | 📊 Comparison |
+| Filters by category, rating and sentiment | 🎛️ Interactive |
 
-## ⏱️ Orquestração
+## ⏱️ Orchestration
 
-O **Apache Airflow** agenda o ETL: a DAG `etl_reviews_mongodb_csv` executa `src/mongo_to_csv.py`, que extrai as avaliações do MongoDB e gera o CSV usado pelo Power BI.
+**Apache Airflow** schedules the ETL: the DAG `etl_reviews_mongodb_csv` runs `src/mongo_to_csv.py`, which extracts the reviews from MongoDB and generates the CSV used by Power BI.
 
-| DAG | Agendamento | Função |
+| DAG | Schedule | Purpose |
 |---|---|---|
-| `etl_reviews_mongodb_csv` | Diário, às 08h de Brasília (`0 11 * * *` em UTC) | Extrai do MongoDB e gera `data/processed/reviews_analytics.csv` |
-| `primeira_dag_big_data` | Manual | Fluxo de teste do ambiente Airflow |
+| `etl_reviews_mongodb_csv` | Daily, at 8 a.m. Brasília time (`0 11 * * *` in UTC) | Extracts from MongoDB and generates `data/processed/reviews_analytics.csv` |
+| `primeira_dag_big_data` | Manual | Test flow for the Airflow environment |
 
-## 🧰 Tecnologias e Ferramentas
+## 🧰 Technologies and Tools
 
-| Tecnologia | Aplicação no projeto |
+| Technology | Use in the project |
 |---|---|
-| Python | Geração, processamento e transformação dos dados. |
-| Apache Kafka (4.3.1, KRaft) | Transmissão de mensagens entre produtor e consumidor. |
-| Scikit-learn | Implementação do classificador de sentimentos. |
-| TF-IDF | Representação vetorial dos textos. |
-| Regressão Logística | Classificação de sentimentos. |
-| NLTK | Tokenização dos comentários em português. |
-| MongoDB + PyMongo | Armazenamento dos documentos processados. |
-| Pandas | Manipulação e exportação de dados tabulares. |
-| Apache Spark (PySpark) | Agregações por sentimento e por categoria em modo local. |
-| Matplotlib | Gráfico dos termos mais relevantes do TF-IDF. |
-| Apache Airflow (3.3.1) | Orquestração do processo ETL. |
-| Docker Compose | Execução do ambiente do Airflow. |
-| Power BI | Construção do dashboard e dos indicadores. |
-| CSV | Intercâmbio de dados entre o ETL e a ferramenta de visualização. |
-| Git e GitHub | Versionamento e documentação do projeto. |
+| Python | Data generation, processing and transformation. |
+| Apache Kafka (4.3.1, KRaft) | Message streaming between producer and consumer. |
+| Scikit-learn | Implementation of the sentiment classifier. |
+| TF-IDF | Vector representation of the texts. |
+| Logistic Regression | Sentiment classification. |
+| NLTK | Tokenization of the Portuguese comments. |
+| MongoDB + PyMongo | Storage of the processed documents. |
+| Pandas | Manipulation and export of tabular data. |
+| Apache Spark (PySpark) | Aggregations by sentiment and category in local mode. |
+| Matplotlib | Chart of the most relevant TF-IDF terms. |
+| Apache Airflow (3.3.1) | Orchestration of the ETL process. |
+| Docker Compose | Running the Airflow environment. |
+| Power BI | Building the dashboard and indicators. |
+| CSV | Data exchange between the ETL and the visualization tool. |
+| Git and GitHub | Version control and project documentation. |
 
-## 📁 Estrutura do Repositório
+## 📁 Repository Structure
 
 ```text
 DataAnalytics/
 ├── airflow/
-│   ├── dags/                       # DAGs: ETL diário e DAG de teste
-│   ├── Dockerfile                  # imagem apache/airflow:3.3.1 + pandas e pymongo
+│   ├── dags/                       # DAGs: daily ETL and test DAG
+│   ├── Dockerfile                  # apache/airflow:3.3.1 image + pandas and pymongo
 │   ├── requirements.txt
-│   └── docker-compose.yaml         # Airflow standalone na porta 8080
+│   └── docker-compose.yaml         # standalone Airflow on port 8080
 ├── data/
-│   ├── raw/reviews.csv             # avaliações de origem
-│   ├── processed/                  # dados tratados, TF-IDF e reviews_analytics.csv
-│   ├── analytics/                  # agregações geradas com Spark
-│   └── models/                     # modelo treinado — gerado localmente, NÃO versionado
+│   ├── raw/reviews.csv             # source reviews
+│   ├── processed/                  # cleaned data, TF-IDF and reviews_analytics.csv
+│   ├── analytics/                  # aggregations generated with Spark
+│   └── models/                     # trained model, generated locally and NOT versioned
 ├── docs/
-│   ├── architecture.md             # arquitetura, execução do ETL e segurança
-│   └── project_overview.md         # objetivo, solução e situação do projeto
+│   ├── architecture.md             # architecture, ETL run and security
+│   └── project_overview.md         # goal, solution and project status
 ├── src/
-│   ├── kafka_producer.py           # envia avaliações ao Kafka
-│   ├── kafka_consumer.py           # classifica e grava no MongoDB
-│   ├── sentiment_model.py          # treina TF-IDF + Regressão Logística
-│   ├── mongo_to_csv.py             # ETL MongoDB → CSV
-│   └── ...                         # limpeza, NLP, TF-IDF, Spark e carga
-├── DataAnalytics_Dashboard.pbix    # dashboard do Power BI
-└── README.md
+│   ├── kafka_producer.py           # sends reviews to Kafka
+│   ├── kafka_consumer.py           # classifies and writes to MongoDB
+│   ├── sentiment_model.py          # trains TF-IDF + Logistic Regression
+│   ├── mongo_to_csv.py             # MongoDB → CSV ETL
+│   └── ...                         # cleaning, NLP, TF-IDF, Spark and loading
+├── DataAnalytics_Dashboard.pbix    # Power BI dashboard
+├── README.md                       # this page (English)
+└── README.pt-BR.md                 # this page (Portuguese)
 ```
 
-Documentação complementar: [Arquitetura](docs/architecture.md) • [Visão geral do projeto](docs/project_overview.md)
+Additional documentation: [Architecture](docs/architecture.md) • [Project overview](docs/project_overview.md)
 
-## 🏅 Competências Demonstradas
+## 🏅 Skills Demonstrated
 
-| Área | Competências |
+| Area | Skills |
 |---|---|
-| 🛠️ Engenharia de Dados | Integração de componentes; processamento de dados e pipelines ETL |
-| 📡 Streaming | Mensageria e processamento de eventos |
-| 🗄️ Armazenamento | Bancos de dados NoSQL |
-| 🤖 Ciência de Dados | Processamento de Linguagem Natural; Machine Learning aplicado à classificação de textos |
-| ⏱️ Operação | Orquestração de tarefas; containerização de ambientes |
-| 📊 Business Intelligence | Visualização de indicadores |
+| 🛠️ Data Engineering | Component integration; data processing and ETL pipelines |
+| 📡 Streaming | Messaging and event processing |
+| 🗄️ Storage | NoSQL databases |
+| 🤖 Data Science | Natural Language Processing; Machine Learning applied to text classification |
+| ⏱️ Operations | Task orchestration; environment containerization |
+| 📊 Business Intelligence | Indicator visualization |
 
-## 🧭 Roteiro
+## 🧭 Roadmap
 
 ```mermaid
 timeline
-    title Etapas do projeto
-    section Versão inicial concluída
-        Ingestão : Produtor e consumidor Kafka
-        Machine Learning : Pré-processamento e TF-IDF
-                         : Regressão Logística
-        Armazenamento : MongoDB
-        ETL : Python e Pandas
-            : DAG no Airflow em Docker
-        Visualização : Dashboard no Power BI
-    section Possíveis melhorias
-        Evolução : Qualidade do classificador
-                 : Monitoramento
-                 : Testes automatizados
-                 : Infraestrutura
+    title Project stages
+    section Initial version completed
+        Ingestion : Kafka producer and consumer
+        Machine Learning : Pre-processing and TF-IDF
+                         : Logistic Regression
+        Storage : MongoDB
+        ETL : Python and Pandas
+            : Airflow DAG on Docker
+        Visualization : Power BI dashboard
+    section Possible improvements
+        Evolution : Classifier quality
+                  : Monitoring
+                  : Automated tests
+                  : Infrastructure
 ```
 
-A implementação local dos principais componentes está **concluída em sua versão inicial**. A DAG
-`etl_reviews_mongodb_csv` foi executada com sucesso no ambiente local, gerando o CSV usado pelo dashboard.
+The local implementation of the main components is **completed in its initial version**. The DAG
+`etl_reviews_mongodb_csv` ran successfully in the local environment, generating the CSV used by the dashboard.
 
-- [x] Ingestão de dados com Apache Kafka
-- [x] Processamento de comentários com NLP e Machine Learning
-- [x] Persistência em MongoDB
-- [x] Transformação e exportação com Python e Pandas
-- [x] Orquestração do ETL com Apache Airflow
-- [x] Visualização de indicadores no Power BI
-- [ ] Aprimorar a qualidade do classificador
-- [ ] Monitoramento
-- [ ] Testes automatizados
-- [ ] Evolução da infraestrutura
+- [x] Data ingestion with Apache Kafka
+- [x] Comment processing with NLP and Machine Learning
+- [x] Persistence in MongoDB
+- [x] Transformation and export with Python and Pandas
+- [x] ETL orchestration with Apache Airflow
+- [x] Indicator visualization in Power BI
+- [ ] Improve classifier quality
+- [ ] Monitoring
+- [ ] Automated tests
+- [ ] Infrastructure evolution
 
 > [!WARNING]
-> A qualidade das classificações depende do modelo treinado e dos dados utilizados. Antes de aplicações
-> reais, recomenda-se validar o desempenho do classificador, a integridade dos dados e o tratamento de falhas.
+> The quality of the classifications depends on the trained model and the data used. Before real-world use, the
+> classifier's performance, data integrity and failure handling should be validated.
 
 ---
 
 <p align="center">
-  <b>Projeto de integração entre Engenharia de Dados, Machine Learning e Business Intelligence, com foco na
-  transformação de avaliações textuais em informações estruturadas para análise.</b>
+  <b>Integration project across Data Engineering, Machine Learning and Business Intelligence, focused on turning
+  text reviews into structured information for analysis.</b>
+</p>
+
+<p align="center">
+  🌐 <a href="README.pt-BR.md">Ler esta página em português</a>
 </p>
