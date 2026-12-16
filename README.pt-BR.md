@@ -8,7 +8,12 @@
 
 ---
 
-# Data Analytics | Engenharia de Dados, Big Data e Machine Learning
+<img width="100%" src="docs/img/pa_pt_hero.svg" alt="Data Analytics"/>
+
+<p align="center">
+  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=19&pause=1200&color=58A6FF&center=true&vCenter=true&width=820&lines=Avalia%C3%A7%C3%B5es+transmitidas+com+Apache+Kafka%3BAn%C3%A1lise+de+sentimentos+com+NLP%3BGravadas+no+MongoDB%2C+orquestradas+pelo+Airflow%3BIndicadores+num+dashboard+do+Power+BI" alt=""/>
+</p>
+
 
 <p align="center">
   <img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python"/>
@@ -52,6 +57,8 @@
 
 ---
 
+<img width="100%" src="docs/img/pa_pt_sec_1.svg" alt=""/>
+
 ## 📌 Visão Geral
 
 O **Data Analytics** é um projeto de Engenharia de Dados e Ciência de Dados que integra diferentes etapas
@@ -94,73 +101,23 @@ Cada avaliação tem o formato:
 - Preparar conjuntos de dados para análise e visualização.
 - Desenvolver um dashboard analítico no **Power BI**.
 
+<img width="100%" src="docs/img/pa_pt_sec_2.svg" alt=""/>
+
 ## 🧠 Mapa do projeto
 
-```mermaid
-mindmap
-  root((Data Analytics))
-    Ingestão
-      Produtor Kafka
-      Tópico reviews
-      Consumidor Kafka
-    Machine Learning
-      Limpeza dos dados
-      Tokenização NLTK
-      TF-IDF
-      Regressão Logística
-    Armazenamento
-      MongoDB
-      Base data_analytics
-      Coleção reviews_processed
-    ETL
-      Python e Pandas
-      Exportação CSV
-      Airflow em Docker
-      Execução diária
-    Análises
-      Spark local
-      Termos TF-IDF
-      Sentimento por nota
-    Visualização
-      Power BI
-      Indicadores
-      Filtros interativos
-```
+<p align="center">
+  <img src="docs/img/mm_README_pt-BR_1.svg" alt="Diagrama 1"/>
+</p>
+
+<img width="100%" src="docs/img/pa_pt_sec_3.svg" alt=""/>
 
 ## 🧱 Arquitetura do Pipeline
 
 O fluxo integra componentes de mensageria, processamento, armazenamento, transformação e visualização.
 
-```mermaid
-flowchart LR
-    subgraph FONTE["Fonte"]
-        P["Produtor<br/>kafka_producer.py"]
-    end
-    subgraph INGESTAO["Ingestão"]
-        K["Apache Kafka<br/>tópico reviews"]
-        C["Consumidor<br/>kafka_consumer.py"]
-    end
-    subgraph PROC["Processamento"]
-        M["Modelo de sentimento<br/>TF-IDF + Regressão Logística"]
-    end
-    subgraph ARMAZEM["Armazenamento"]
-        DB[("MongoDB<br/>data_analytics.reviews_processed")]
-    end
-    subgraph ETL["ETL orquestrado"]
-        AF["Apache Airflow<br/>em Docker"]
-        E["mongo_to_csv.py"]
-        CSV[("reviews_analytics.csv")]
-    end
-    subgraph CONSUMO["Consumo"]
-        BI["Power BI<br/>DataAnalytics_Dashboard.pbix"]
-    end
-
-    P -->|"eventos JSON"| K --> C
-    C -->|"comentário"| M -->|"sentimento"| C
-    C -->|"insert_one"| DB
-    AF -->|"DAG diária"| E
-    DB --> E --> CSV --> BI
-```
+<p align="center">
+  <img src="docs/img/mm_README_pt-BR_2.svg" alt="Diagrama 2"/>
+</p>
 
 > [!NOTE]
 > **Apache Airflow** orquestra o processo ETL e o **Docker** executa o ambiente de orquestração.
@@ -168,47 +125,22 @@ flowchart LR
 <details>
 <summary><b>🔁 Sequência: produtor → Kafka → consumidor → MongoDB</b></summary>
 
-```mermaid
-sequenceDiagram
-    autonumber
-    participant P as Produtor
-    participant K as Kafka
-    participant C as Consumidor
-    participant M as Modelo de sentimento
-    participant DB as MongoDB
-
-    Note over C,M: Ao iniciar, carrega o modelo e o vetorizador salvos em data/models
-    P->>K: envia avaliações para o tópico reviews
-    K->>C: entrega cada evento
-    C->>M: transforma o comentário em TF-IDF
-    M-->>C: sentimento previsto
-    C->>DB: grava id, categoria, avaliação, comentário e sentimento
-    C->>C: exibe o resultado no terminal
-```
+<p align="center">
+  <img src="docs/img/mm_README_pt-BR_3.svg" alt="Diagrama 3"/>
+</p>
 
 </details>
 
 <details>
 <summary><b>🔁 Sequência: execução agendada do ETL</b></summary>
 
-```mermaid
-sequenceDiagram
-    autonumber
-    participant AF as Airflow
-    participant E as mongo_to_csv.py
-    participant DB as MongoDB
-    participant F as Arquivo CSV
-    participant BI as Power BI
-
-    AF->>E: DAG etl_reviews_mongodb_csv, todos os dias às 08h de Brasília
-    E->>DB: ping e leitura da coleção reviews_processed
-    DB-->>E: documentos
-    E->>E: converte id e avaliação para número
-    E->>F: grava data/processed/reviews_analytics.csv
-    BI->>F: lê os dados preparados
-```
+<p align="center">
+  <img src="docs/img/mm_README_pt-BR_4.svg" alt="Diagrama 4"/>
+</p>
 
 </details>
+
+<img width="100%" src="docs/img/pa_pt_sec_4.svg" alt=""/>
 
 ## 🔧 Etapas de Processamento
 
@@ -246,20 +178,9 @@ classificação e salva o modelo e o vetorizador em `data/models/`.
 
 Scripts que exploram os dados em lote, a partir de `data/raw/reviews.csv`:
 
-```mermaid
-flowchart TD
-    R[("data/raw/reviews.csv")] --> PR["process_reviews.py<br/>limpeza e sentimento inicial"]
-    PR --> RP[("reviews_processed.csv")]
-    RP --> NLP["nlp_reviews.py<br/>tokenização NLTK"]
-    NLP --> TF["tfidf_reviews.py<br/>matriz TF-IDF"]
-    TF --> AN["analyze_tfidf.py<br/>10 termos mais relevantes"]
-    TF --> PL["plot_tfidf.py<br/>gráfico PNG"]
-    RP --> SA["sentiment_analysis.py<br/>contagem por sentimento"]
-    RP --> SM["sentiment_model.py<br/>treina o modelo"]
-    RP --> SP["spark_analysis.py<br/>agregações com Spark"]
-    RP --> MI["mongodb_insert.py<br/>carga na coleção reviews"]
-    SP --> AC[("data/analytics/*.csv")]
-```
+<p align="center">
+  <img src="docs/img/mm_README_pt-BR_5.svg" alt="Diagrama 5"/>
+</p>
 
 | Script | Saída |
 |---|---|
@@ -278,6 +199,8 @@ flowchart TD
 
 </details>
 
+<img width="100%" src="docs/img/pa_pt_sec_5.svg" alt=""/>
+
 ## 📊 Dashboard Analítico
 
 O arquivo [`DataAnalytics_Dashboard.pbix`](DataAnalytics_Dashboard.pbix) contém o dashboard desenvolvido
@@ -293,6 +216,8 @@ entre diferentes categorias de produtos.
 | Nota média por categoria | 📊 Comparação |
 | Filtros por categoria, nota e sentimento | 🎛️ Interativo |
 
+<img width="100%" src="docs/img/pa_pt_sec_6.svg" alt=""/>
+
 ## ⏱️ Orquestração
 
 O **Apache Airflow** agenda o ETL: a DAG `etl_reviews_mongodb_csv` executa `src/mongo_to_csv.py`, que extrai as avaliações do MongoDB e gera o CSV usado pelo Power BI.
@@ -301,6 +226,8 @@ O **Apache Airflow** agenda o ETL: a DAG `etl_reviews_mongodb_csv` executa `src/
 |---|---|---|
 | `etl_reviews_mongodb_csv` | Diário, às 08h de Brasília (`0 11 * * *` em UTC) | Extrai do MongoDB e gera `data/processed/reviews_analytics.csv` |
 | `primeira_dag_big_data` | Manual | Fluxo de teste do ambiente Airflow |
+
+<img width="100%" src="docs/img/pa_pt_sec_7.svg" alt=""/>
 
 ## 🧰 Tecnologias e Ferramentas
 
@@ -321,6 +248,8 @@ O **Apache Airflow** agenda o ETL: a DAG `etl_reviews_mongodb_csv` executa `src/
 | Power BI | Construção do dashboard e dos indicadores. |
 | CSV | Intercâmbio de dados entre o ETL e a ferramenta de visualização. |
 | Git e GitHub | Versionamento e documentação do projeto. |
+
+<img width="100%" src="docs/img/pa_pt_sec_8.svg" alt=""/>
 
 ## 📁 Estrutura do Repositório
 
@@ -351,6 +280,8 @@ DataAnalytics/
 
 Documentação complementar: [Arquitetura](docs/architecture.md) • [Visão geral do projeto](docs/project_overview.md)
 
+<img width="100%" src="docs/img/pa_pt_sec_9.svg" alt=""/>
+
 ## 🏅 Competências Demonstradas
 
 | Área | Competências |
@@ -362,25 +293,13 @@ Documentação complementar: [Arquitetura](docs/architecture.md) • [Visão ger
 | ⏱️ Operação | Orquestração de tarefas; containerização de ambientes |
 | 📊 Business Intelligence | Visualização de indicadores |
 
+<img width="100%" src="docs/img/pa_pt_sec_10.svg" alt=""/>
+
 ## 🧭 Roteiro
 
-```mermaid
-timeline
-    title Etapas do projeto
-    section Versão inicial concluída
-        Ingestão : Produtor e consumidor Kafka
-        Machine Learning : Pré-processamento e TF-IDF
-                         : Regressão Logística
-        Armazenamento : MongoDB
-        ETL : Python e Pandas
-            : DAG no Airflow em Docker
-        Visualização : Dashboard no Power BI
-    section Possíveis melhorias
-        Evolução : Qualidade do classificador
-                 : Monitoramento
-                 : Testes automatizados
-                 : Infraestrutura
-```
+<p align="center">
+  <img src="docs/img/mm_README_pt-BR_6.svg" alt="Diagrama 6"/>
+</p>
 
 A implementação local dos principais componentes está **concluída em sua versão inicial**. A DAG
 `etl_reviews_mongodb_csv` foi executada com sucesso no ambiente local, gerando o CSV usado pelo dashboard.
@@ -409,4 +328,8 @@ A implementação local dos principais componentes está **concluída em sua ver
 
 <p align="center">
   🌐 <a href="README.md">Read this page in English</a>
+</p>
+
+<p align="center">
+  <img width="100%" src="docs/img/pa_rodape.svg" alt=""/>
 </p>
